@@ -1,0 +1,56 @@
+# 证明 uvicorn(8104) 连的是 PostgreSQL 16 容器 clawhunt-pg16 的本单库 clawhunt_2682
+# uvicorn PID=2670702 启动命令与 DATABASE_URL 见 pg2682_uvicorn.log
+# cmd: docker exec clawhunt-pg16 psql -U postgres -d clawhunt_2682 -c "select version()"
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+EXIT_CODE=0
+# cmd: 活动连接（应能看到 uvicorn 应用连接 datname=clawhunt_2682）
+ pid  |    datname    | usename  | application_name | client_addr | state  
+------+---------------+----------+------------------+-------------+--------
+ 1437 | clawhunt_2682 | postgres |                  | 172.17.0.1  | idle
+ 1455 | clawhunt_2682 | postgres | psql             |             | active
+(2 rows)
+
+EXIT_CODE=0
+# cmd: 库内行数
+ columns | subscriptions | quota_rows | quota_events 
+---------+---------------+------------+--------------
+       3 |            19 |          2 |            6
+(1 row)
+
+EXIT_CODE=0
+# cmd: curl 流程写入的 u_a07 额度行（ban 后应为 0 / needs_guide=true）
+ user_id |    template_id     | available_count | needs_guide | last_result 
+---------+--------------------+-----------------+-------------+-------------
+ u_a07   | tpl_podcast_update |               0 | t           | ban
+(1 row)
+
+EXIT_CODE=0
+# cmd: u_a07 额度事件流水（3 次 accept + 1 次 ban）
+ result | available_count_before | available_count_after | needs_guide_after 
+--------+------------------------+-----------------------+-------------------
+ accept |                      0 |                     1 | f
+ accept |                      1 |                     2 | f
+ accept |                      2 |                     3 | f
+ ban    |                      3 |                     0 | t
+(4 rows)
+
+EXIT_CODE=0
+# cmd: u_a06 col_ops 订阅行（取消后 status=cancelled）
+ user_id | column_id  |  status   |         cancelled_at          
+---------+------------+-----------+-------------------------------
+ u_a06   | col_growth | active    | 
+ u_a06   | col_ops    | cancelled | 2026-12-13 06:11:19.679688+00
+(2 rows)
+
+EXIT_CODE=0
+# cmd: 确认本库不是 clawhunt_2722
+ current_database 
+------------------
+ clawhunt_2682
+(1 row)
+
+EXIT_CODE=0

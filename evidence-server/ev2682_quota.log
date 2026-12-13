@@ -1,0 +1,18 @@
+### accept #1
+{"template_id":"tpl_podcast_update","available_count":1,"needs_guide":false,"last_accepted_at":"2026-12-13T03:59:39.824831+00:00","last_result":"accept"}
+HTTP 200
+### accept #2
+{"template_id":"tpl_podcast_update","available_count":2,"needs_guide":false,"last_accepted_at":"2026-12-13T03:59:39.835947+00:00","last_result":"accept"}
+HTTP 200
+### accept #3
+{"template_id":"tpl_podcast_update","available_count":3,"needs_guide":false,"last_accepted_at":"2026-12-13T03:59:39.845058+00:00","last_result":"accept"}
+HTTP 200
+### me
+3
+[{"template_id":"tpl_podcast_update","available_count":3,"needs_guide":false,"last_accepted_at":"2026-12-13T03:59:39.845058+00:00","last_result":"accept"}]
+### ban
+{"template_id":"tpl_podcast_update","available_count":0,"needs_guide":true,"last_accepted_at":"2026-12-13T03:59:39.845058+00:00","last_result":"ban"}
+HTTP 200
+### me after ban
+0
+[{"template_id":"tpl_podcast_update","available_count":0,"needs_guide":true,"last_accepted_at":"2026-12-13T03:59:39.845058+00:00","last_result":"ban"}]

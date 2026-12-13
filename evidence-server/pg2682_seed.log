@@ -1,0 +1,10 @@
+# cmd: python scripts/seed.py (DATABASE_URL -> postgresql+psycopg://postgres:***@127.0.0.1:55432/clawhunt_2682)
+columns=3 subscriptions=18 quota_rows=1 quota_events=2
+EXIT_CODE=0
+# cmd: psql row counts after seed
+ columns | subscriptions | quota_rows | quota_events 
+---------+---------------+------------+--------------
+       3 |            18 |          1 |            2
+(1 row)
+
+EXIT_CODE=0

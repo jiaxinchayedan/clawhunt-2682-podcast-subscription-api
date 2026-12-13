@@ -1,0 +1,41 @@
+# 配额/封禁验收点：连续 3 次 accept 后 ban 归零（用户 u_a07，模板 tpl_podcast_update）
+# WX_SUBSCRIBE_TEMPLATE_IDS=tpl_podcast_update,tpl_podcast_live 已登记
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscribe-quota  user=u_a07  body={"template_id":"tpl_podcast_update","result":"accept"}
+HTTP=200
+BODY: {"template_id":"tpl_podcast_update","available_count":1,"needs_guide":false,"last_accepted_at":"2026-12-13T06:11:19.696131+00:00","last_result":"accept"}
+CURL_EXIT=0
+
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscribe-quota  user=u_a07  body={"template_id":"tpl_podcast_update","result":"accept"}
+HTTP=200
+BODY: {"template_id":"tpl_podcast_update","available_count":2,"needs_guide":false,"last_accepted_at":"2026-12-13T06:11:19.704946+00:00","last_result":"accept"}
+CURL_EXIT=0
+
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscribe-quota  user=u_a07  body={"template_id":"tpl_podcast_update","result":"accept"}
+HTTP=200
+BODY: {"template_id":"tpl_podcast_update","available_count":3,"needs_guide":false,"last_accepted_at":"2026-12-13T06:11:19.714074+00:00","last_result":"accept"}
+CURL_EXIT=0
+
+# 3 次 accept 后的额度
+--- curl -X GET http://127.0.0.1:8104/api/mini/podcast/subscriptions/me  user=u_a07  body=<none>
+HTTP=200
+BODY: {"subscriptions":[{"id":"8a36a56e-e6c0-4f51-8acf-ef66e4eb6d8a","column_id":"col_growth","status":"active","source":"player_page","subscribed_at":"2026-12-01T09:06:00+00:00","cancelled_at":null}],"remaining_remind_count":3,"quotas":[{"template_id":"tpl_podcast_update","available_count":3,"needs_guide":false,"last_accepted_at":"2026-12-13T06:11:19.714074+00:00","last_result":"accept"}]}
+CURL_EXIT=0
+
+# ban
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscribe-quota  user=u_a07  body={"template_id":"tpl_podcast_update","result":"ban"}
+HTTP=200
+BODY: {"template_id":"tpl_podcast_update","available_count":0,"needs_guide":true,"last_accepted_at":"2026-12-13T06:11:19.714074+00:00","last_result":"ban"}
+CURL_EXIT=0
+
+# ban 后的额度（应 available_count=0, needs_guide=true）
+--- curl -X GET http://127.0.0.1:8104/api/mini/podcast/subscriptions/me  user=u_a07  body=<none>
+HTTP=200
+BODY: {"subscriptions":[{"id":"8a36a56e-e6c0-4f51-8acf-ef66e4eb6d8a","column_id":"col_growth","status":"active","source":"player_page","subscribed_at":"2026-12-01T09:06:00+00:00","cancelled_at":null}],"remaining_remind_count":0,"quotas":[{"template_id":"tpl_podcast_update","available_count":0,"needs_guide":true,"last_accepted_at":"2026-12-13T06:11:19.714074+00:00","last_result":"ban"}]}
+CURL_EXIT=0
+
+# 未登记模板 ID 对照（应 400）
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscribe-quota  user=u_a07  body={"template_id":"tpl_not_registered","result":"accept"}
+HTTP=400
+BODY: {"detail":"未登记的模板 ID"}
+CURL_EXIT=0
+

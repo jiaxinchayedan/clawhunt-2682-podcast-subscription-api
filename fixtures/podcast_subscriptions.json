@@ -1,0 +1,149 @@
+{
+  "subscriptions": [
+    {
+      "user_id": "u_a01",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_a02",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "episode_page"
+    },
+    {
+      "user_id": "u_a03",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "player_page"
+    },
+    {
+      "user_id": "u_a04",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_a05",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_a06",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_growth",
+      "status": "active",
+      "source": "episode_page"
+    },
+    {
+      "user_id": "u_a07",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_growth",
+      "status": "active",
+      "source": "player_page"
+    },
+    {
+      "user_id": "u_a01",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_growth",
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_a02",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": null,
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_a03",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": null,
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_a04",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": null,
+      "status": "active",
+      "source": "episode_page"
+    },
+    {
+      "user_id": "u_a05",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": null,
+      "status": "active",
+      "source": "player_page"
+    },
+    {
+      "user_id": "u_a07",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "cancelled",
+      "source": "episode_page"
+    },
+    {
+      "user_id": "u_a08",
+      "org_id": "org_demo",
+      "site_id": "site_hq",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "list_page",
+      "soft_deleted": true
+    },
+    {
+      "user_id": "u_b01",
+      "org_id": "org_partner",
+      "site_id": "site_partner",
+      "column_id": "col_founders",
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_b02",
+      "org_id": "org_partner",
+      "site_id": "site_partner",
+      "column_id": "col_growth",
+      "status": "active",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_b01",
+      "org_id": "org_partner",
+      "site_id": "site_partner",
+      "column_id": "col_growth",
+      "status": "cancelled",
+      "source": "list_page"
+    },
+    {
+      "user_id": "u_b02",
+      "org_id": "org_partner",
+      "site_id": "site_partner",
+      "column_id": "col_founders",
+      "status": "cancelled",
+      "source": "list_page"
+    }
+  ]
+}

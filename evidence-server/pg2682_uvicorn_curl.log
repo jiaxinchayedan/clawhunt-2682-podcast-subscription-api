@@ -1,0 +1,43 @@
+# 真实 uvicorn + 真实 curl 验收流程 (port 8104, DATABASE_URL -> clawhunt_2682 on PG16)
+# 1) 未登录访问
+--- curl -X GET http://127.0.0.1:8104/api/mini/podcast/subscriptions/me  user=<none>  body=<none>
+HTTP=401
+BODY: {"detail":"未登录"}
+CURL_EXIT=0
+
+# 2) 首次订阅 u_a06 -> col_ops
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscriptions  user=u_a06  body={"column_id":"col_ops","source":"list_page"}
+HTTP=201
+BODY: {"id":"5988de51-06ad-43be-bb46-1f4beeab9a8b","column_id":"col_ops","status":"active","source":"list_page","subscribed_at":"2026-12-13T06:11:19.647016+00:00","cancelled_at":null}
+CURL_EXIT=0
+
+# 3) 重复订阅同一栏目（应 200 且同一 id）
+--- curl -X POST http://127.0.0.1:8104/api/mini/podcast/subscriptions  user=u_a06  body={"column_id":"col_ops","source":"list_page"}
+HTTP=200
+BODY: {"id":"5988de51-06ad-43be-bb46-1f4beeab9a8b","column_id":"col_ops","status":"active","source":"list_page","subscribed_at":"2026-12-13T06:11:19.647016+00:00","cancelled_at":null}
+CURL_EXIT=0
+
+# 4) 我的订阅与额度
+--- curl -X GET http://127.0.0.1:8104/api/mini/podcast/subscriptions/me  user=u_a06  body=<none>
+HTTP=200
+BODY: {"subscriptions":[{"id":"024e913e-3da4-46b0-b8c9-26b19668bb28","column_id":"col_growth","status":"active","source":"episode_page","subscribed_at":"2026-12-01T09:05:00+00:00","cancelled_at":null},{"id":"5988de51-06ad-43be-bb46-1f4beeab9a8b","column_id":"col_ops","status":"active","source":"list_page","subscribed_at":"2026-12-13T06:11:19.647016+00:00","cancelled_at":null}],"remaining_remind_count":0,"quotas":[]}
+CURL_EXIT=0
+
+# 5) 管理端统计（admin_a01）
+--- curl -X GET http://127.0.0.1:8104/api/admin/podcast/subscriptions/stats  user=admin_a01  body=<none>
+HTTP=200
+BODY: {"columns":[{"column_id":"col_founders","title":"创始人对话","active_count":5},{"column_id":"col_growth","title":"增长复盘","active_count":3},{"column_id":"col_ops","title":"运营实操","active_count":1}],"column_active_total":9,"subscribe_all_active":4,"total_active":13}
+CURL_EXIT=0
+
+# 6) 取消订阅 u_a06 -> col_ops
+--- curl -X DELETE http://127.0.0.1:8104/api/mini/podcast/subscriptions?column_id=col_ops  user=u_a06  body=<none>
+HTTP=200
+BODY: {"id":"5988de51-06ad-43be-bb46-1f4beeab9a8b","column_id":"col_ops","status":"cancelled","source":"list_page","subscribed_at":"2026-12-13T06:11:19.647016+00:00","cancelled_at":"2026-12-13T06:11:19.679688+00:00"}
+CURL_EXIT=0
+
+# 7) 取消后再次查询
+--- curl -X GET http://127.0.0.1:8104/api/mini/podcast/subscriptions/me  user=u_a06  body=<none>
+HTTP=200
+BODY: {"subscriptions":[{"id":"024e913e-3da4-46b0-b8c9-26b19668bb28","column_id":"col_growth","status":"active","source":"episode_page","subscribed_at":"2026-12-01T09:05:00+00:00","cancelled_at":null}],"remaining_remind_count":0,"quotas":[]}
+CURL_EXIT=0
+

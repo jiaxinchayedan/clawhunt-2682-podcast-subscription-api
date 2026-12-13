@@ -1,0 +1,19 @@
+{
+  "columns": [
+    {
+      "column_id": "col_founders",
+      "title": "创始人对话",
+      "sort_order": 1
+    },
+    {
+      "column_id": "col_growth",
+      "title": "增长复盘",
+      "sort_order": 2
+    },
+    {
+      "column_id": "col_ops",
+      "title": "运营实操",
+      "sort_order": 3
+    }
+  ]
+}

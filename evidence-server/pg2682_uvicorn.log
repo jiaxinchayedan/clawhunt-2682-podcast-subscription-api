@@ -1,0 +1,52 @@
+# uvicorn env: DATABASE_URL=postgresql+psycopg://postgres:***@127.0.0.1:55432/clawhunt_2682 (PostgreSQL 16 容器 clawhunt-pg16, 本单专用库 clawhunt_2682)
+# WX_SUBSCRIBE_TEMPLATE_IDS=tpl_podcast_update,tpl_podcast_live
+# IAM_ADMIN_ROLE=platform_admin
+# cmd: uvicorn app.main:app --host 127.0.0.1 --port 8104
+INFO:     Started server process [2670702]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8104 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35932 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39196 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:39200 - "POST /api/mini/podcast/subscriptions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39210 - "POST /api/mini/podcast/subscriptions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39216 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39228 - "GET /api/admin/podcast/subscriptions/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39240 - "DELETE /api/mini/podcast/subscriptions?column_id=col_ops HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39252 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39258 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39266 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39282 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39294 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39300 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39304 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39312 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:44904 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:44906 - "POST /api/mini/podcast/subscriptions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:44922 - "POST /api/mini/podcast/subscriptions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44938 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44954 - "GET /api/admin/podcast/subscriptions/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44964 - "DELETE /api/mini/podcast/subscriptions?column_id=col_ops HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44976 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44988 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45002 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45014 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45016 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45022 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45028 - "GET /api/mini/podcast/subscriptions/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45042 - "POST /api/mini/podcast/subscribe-quota HTTP/1.1" 400 Bad Request
+
+# 关闭：按 PID 结束 uvicorn，PID=2670702
+# cmd: ps -p 2670702 -o pid,cmd --no-headers
+2670702 /root/clawhunt-delivery/venv/bin/python3 /root/clawhunt-delivery/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8104
+EXIT_CODE=0
+# cmd: kill 2670702
+KILL_EXIT=0
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2670702]
+# cmd: ps -p 2670702 (应无输出)
+PS_EXIT=1
+# 端口 8104 占用检查
+8104 已释放

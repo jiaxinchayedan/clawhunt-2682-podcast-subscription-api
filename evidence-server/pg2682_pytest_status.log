@@ -1,0 +1,36 @@
+# pytest 现状如实记录（未在 PostgreSQL 16 上运行）
+# 原因：tests/conftest.py 第 13 行写死 os.environ["DATABASE_URL"] = "sqlite://"，
+# 且 session_factory 夹具用 create_engine("sqlite://", poolclass=StaticPool)，
+# 因此 pytest 全程使用 SQLite 内存库，与 DATABASE_URL 环境变量无关。
+# 要让 pytest 连 PG16 必须修改 tests/conftest.py（本次按要求未改源码）。
+# cmd: python -c 打印 conftest 中的 DATABASE_URL 赋值
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+os.environ["WX_SUBSCRIBE_TEMPLATE_IDS"] = "tpl_podcast_update,tpl_podcast_live"
+os.environ["IAM_ADMIN_ROLE"] = "platform_admin"
+os.environ["DATABASE_URL"] = "sqlite://"
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
+
+EXIT_CODE=0
+# cmd: pytest -q （仅 SQLite 内存库，仅作现状记录）
+.................................                                        [100%]
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /root/clawhunt-delivery/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+PYTEST_EXIT=0

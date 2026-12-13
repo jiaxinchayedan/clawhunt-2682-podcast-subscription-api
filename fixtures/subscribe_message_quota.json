@@ -1,0 +1,32 @@
+{
+  "quota_rows": [
+    {
+      "user_id": "u_a01",
+      "org_id": "org_demo",
+      "template_id": "tpl_podcast_update",
+      "available_count": 2,
+      "needs_guide": false,
+      "last_result": "accept"
+    }
+  ],
+  "quota_events": [
+    {
+      "user_id": "u_a01",
+      "org_id": "org_demo",
+      "template_id": "tpl_podcast_update",
+      "result": "accept",
+      "available_count_before": 0,
+      "available_count_after": 1,
+      "needs_guide_after": false
+    },
+    {
+      "user_id": "u_a01",
+      "org_id": "org_demo",
+      "template_id": "tpl_podcast_update",
+      "result": "accept",
+      "available_count_before": 1,
+      "available_count_after": 2,
+      "needs_guide_after": false
+    }
+  ]
+}

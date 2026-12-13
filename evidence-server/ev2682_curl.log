@@ -1,0 +1,29 @@
+### stats seed state
+{"columns":[{"column_id":"col_founders","title":"创始人对话","active_count":5},{"column_id":"col_growth","title":"增长复盘","active_count":3},{"column_id":"col_ops","title":"运营实操","active_count":0}],"column_active_total":8,"subscribe_all_active":4,"total_active":12}
+### POST first
+{"id":"0c2bb6c3-598f-449b-b7e0-b2aa305d00e8","column_id":"col_ops","status":"active","source":"list_page","subscribed_at":"2026-12-13T03:58:27.547788+00:00","cancelled_at":null}
+HTTP 201
+### POST repeat
+{"id":"0c2bb6c3-598f-449b-b7e0-b2aa305d00e8","column_id":"col_ops","status":"active","source":"list_page","subscribed_at":"2026-12-13T03:58:27.547788+00:00","cancelled_at":null}
+HTTP 200
+### accept #1
+{"detail":"未登记的模板 ID"}
+HTTP 400
+### accept #2
+{"detail":"未登记的模板 ID"}
+HTTP 400
+### accept #3
+{"detail":"未登记的模板 ID"}
+HTTP 400
+### me
+0
+### ban
+{"detail":"未登记的模板 ID"}
+HTTP 400
+### DELETE
+{"id":"0c2bb6c3-598f-449b-b7e0-b2aa305d00e8","column_id":"col_ops","status":"cancelled","source":"list_page","subscribed_at":"2026-12-13T03:58:27.547788+00:00","cancelled_at":"2026-12-13T03:58:27.594520+00:00"}
+HTTP 200
+### stats after
+{"columns":[{"column_id":"col_founders","title":"创始人对话","active_count":5},{"column_id":"col_growth","title":"增长复盘","active_count":3},{"column_id":"col_ops","title":"运营实操","active_count":0}],"column_active_total":8,"subscribe_all_active":4,"total_active":12}
+### no login
+HTTP 401
